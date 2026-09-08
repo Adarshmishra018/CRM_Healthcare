@@ -1,34 +1,84 @@
-<%@ page language="java" contentType="text/html; charset=UTF-8"
-    pageEncoding="UTF-8"%>
-<!DOCTYPE html>
-<html>
-<head>
-<meta charset="UTF-8">
-<title>Insert title here</title>
-</head>
-<body>
-<div class="container-fluid bg-primary header_design">
-		<div class="container">
-			<div class="row">
-				<div class="col-3">
-				
-				<a href="/index" class="navbar-brand text-light"> 
-				<img alt="" src="images/crmlogo.png" height="50px" width="50px">
-				CRM Application</a></div>
-				<div class="col-6"></div>
-				<div class="col-3">
-					<button type="button" class="btn btn-info dropdown-toggle" data-bs-toggle="dropdown">More</button>
-					<ul class="dropdown-menu">
-					<li><a href="/index" class="dropdown-item bg-secondary text-light">Home</a></li>
-					<li><a href="/login" class="dropdown-item">Login</a></li>
-					<li><a href="/AboutUs" class="dropdown-item">About Us</a></li>
-					<li><a href="/ContactUs" class="dropdown-item">Contact Us</a></li>
-					</ul>
-				</div>
-			</div>
-		</div>
-	</div>
-	
-	
-</body>
-</html>
+
+
+
+<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core"%>
+
+<header class="crm-navbar">
+  <div class="container">
+    <nav class="navbar navbar-expand-lg navbar-light py-2">
+      <!-- Brand Logo & Title -->
+      <a class="navbar-brand" href="${pageContext.request.contextPath}/index">
+        <img src="${pageContext.request.contextPath}/images/crmlogo.png" alt="HealthCRM Logo" onerror="this.src='https://cdn-icons-png.flaticon.com/512/2966/2966327.png'"/>
+        <span>HealthCRM</span>
+        <span class="brand-badge">Healthcare v2.0</span>
+      </a>
+
+      <!-- Mobile Toggle -->
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#crmNavbarContent">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <!-- Navigation Links -->
+      <div class="collapse navbar-collapse" id="crmNavbarContent">
+        <ul class="navbar-nav me-auto ms-lg-4 mb-2 mb-lg-0 gap-1">
+          <li class="nav-item">
+            <a class="nav-link" href="${pageContext.request.contextPath}/index">
+              <i class="bi bi-speedometer2"></i> Dashboard
+            </a>
+          </li>
+
+          <!-- Specialities Mega Dropdown -->
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="specialityDropdown" role="button" data-bs-toggle="dropdown">
+              <i class="bi bi-heart-pulse"></i> Specialities
+            </a>
+            <ul class="dropdown-menu shadow-sm">
+              <li><h6 class="dropdown-header text-uppercase">Clinical Departments</h6></li>
+              <li><a class="dropdown-item" href="${pageContext.request.contextPath}/index"><i class="bi bi-person-badge"></i> Physicians</a></li>
+              <li><a class="dropdown-item" href="${pageContext.request.contextPath}/index"><i class="bi bi-heart"></i> Cardiologists</a></li>
+              <li><a class="dropdown-item" href="${pageContext.request.contextPath}/index"><i class="bi bi-activity"></i> Dermatologists</a></li>
+              <li><a class="dropdown-item" href="${pageContext.request.contextPath}/index"><i class="bi bi-cpu"></i> Neurologists</a></li>
+              <li><a class="dropdown-item" href="${pageContext.request.contextPath}/index"><i class="bi bi-capsule"></i> Oncologists</a></li>
+            </ul>
+          </li>
+
+          <!-- Diagnostic Tests Dropdown -->
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="testsDropdown" role="button" data-bs-toggle="dropdown">
+              <i class="bi bi-clipboard2-pulse"></i> Diagnostics
+            </a>
+            <ul class="dropdown-menu shadow-sm">
+              <li><h6 class="dropdown-header text-uppercase">Laboratory & Scans</h6></li>
+              <li><a class="dropdown-item" href="${pageContext.request.contextPath}/index"><i class="bi bi-droplet"></i> Blood Tests</a></li>
+              <li><a class="dropdown-item" href="${pageContext.request.contextPath}/index"><i class="bi bi-radioactive"></i> X-Ray & MRI</a></li>
+              <li><a class="dropdown-item" href="${pageContext.request.contextPath}/index"><i class="bi bi-soundwave"></i> CT Scan & Ultrasound</a></li>
+              <li><a class="dropdown-item" href="${pageContext.request.contextPath}/index"><i class="bi bi-graph-up"></i> ECG / EKG</a></li>
+            </ul>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="${pageContext.request.contextPath}/AboutUs">
+              <i class="bi bi-info-circle"></i> About
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="${pageContext.request.contextPath}/ContactUs">
+              <i class="bi bi-chat-dots"></i> Support
+            </a>
+          </li>
+        </ul>
+
+        <!-- Right Side CTAs -->
+        <div class="d-flex align-items-center gap-2">
+          <a href="${pageContext.request.contextPath}/login" class="btn-crm btn-crm-outline">
+            <i class="bi bi-box-arrow-in-right"></i> Sign In
+          </a>
+          <a href="${pageContext.request.contextPath}/AddPatient" class="btn-crm btn-crm-primary">
+            <i class="bi bi-person-plus-fill"></i> Register Patient
+          </a>
+        </div>
+      </div>
+    </nav>
+  </div>
+</header>
