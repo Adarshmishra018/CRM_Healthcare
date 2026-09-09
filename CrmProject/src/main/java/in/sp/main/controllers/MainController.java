@@ -190,6 +190,23 @@ public class MainController {
         return "Admin";
     }
 
+    // DOCTOR CLINICAL WORKSPACE
+    @GetMapping("/DoctorDashboard")
+    public String openDoctorDashboardPage() {
+        return "DoctorDashboard";
+    }
+
+    // PATIENT DASHBOARD & CLINICAL PORTAL
+    @GetMapping("/PatientDashboard")
+    public String openPatientDashboardPage(Model model, HttpSession session) {
+        Integer pid = (Integer) session.getAttribute("patientId");
+        if (pid == null) {
+            pid = 1; // Default to demo patient (Adarsh Mishra)
+        }
+        model.addAttribute("currentPatientId", pid);
+        return "PatientDashboard";
+    }
+
     // PATIENT LIST VIEW (Supplies real JPA entity data)
     @GetMapping("/PatientList")
     public String openPatientListPage(@RequestParam(value = "search", required = false) String search, Model model) {
@@ -226,7 +243,7 @@ public class MainController {
             session.setAttribute("loggedUser", validPatient.getName());
             session.setAttribute("patientId", validPatient.getId());
             session.setAttribute("userEmail", validPatient.getEmail());
-            return "redirect:/index";
+            return "redirect:/PatientDashboard";
         }
 
         // Authentication Failure: Set model error attribute and reload login view

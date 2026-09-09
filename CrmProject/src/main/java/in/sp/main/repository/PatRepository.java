@@ -13,9 +13,6 @@
 //	Patients findByEmail(String email);
 //}
 
-
-
-
 package in.sp.main.repository;
 
 import in.sp.main.entity.Patients;
@@ -30,15 +27,21 @@ import java.util.Optional;
 @Repository
 public interface PatRepository extends JpaRepository<Patients, Integer> {
 
+    Optional<Patients> findByEmail(String email);
+    boolean existsByEmail(String email);
+    List<Patients> findByDiseaseIgnoreCase(String disease);
+    
+    @Query("SELECT p FROM Patients p WHERE " +
+           "LOWER(p.name) LIKE LOWER(CONCAT('%', :query, '%')) OR " +
+           "LOWER(p.disease) LIKE LOWER(CONCAT('%', :query, '%')) OR " +
+           "LOWER(p.email) LIKE LOWER(CONCAT('%', :query, '%')) OR " +
+           "LOWER(p.phoneno) LIKE LOWER(CONCAT('%', :query, '%'))")
+    List<Patients> searchPatients(@Param("query") String query);
 
-	  Optional<Patients> findByEmail(String email);
-	    boolean existsByEmail(String email);
-	    List<Patients> findByDiseaseIgnoreCase(String disease);
-	    // ✅ ADD THIS LINE IN PatRepository.java:
-	    List<Patients> findByNameContainingIgnoreCaseOrDiseaseContainingIgnoreCaseOrEmailContainingIgnoreCase(
-	        String name, 
-	        String disease, 
-	        String email
-	    );
-	    long countByStatus(String status);
+    List<Patients> findByNameContainingIgnoreCaseOrDiseaseContainingIgnoreCaseOrEmailContainingIgnoreCase(
+        String name, 
+        String disease, 
+        String email
+    );
+    long countByStatus(String status);
 }

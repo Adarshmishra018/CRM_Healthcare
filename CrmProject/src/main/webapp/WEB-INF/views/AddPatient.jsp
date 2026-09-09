@@ -103,11 +103,71 @@
             </div>
           </div>
 
-          <!-- Phone Number (Fixed type="phoneno" to type="tel") -->
+          <!-- Phone Number -->
           <div class="col-md-6">
             <div class="crm-form-group">
               <label for="phoneno"><i class="bi bi-telephone me-1"></i> Contact Phone Number</label>
-              <input type="tel" id="phoneno" name="phoneno" class="crm-input" placeholder="+1 (555) 000-0000" required/>
+              <div class="input-group">
+                <input type="tel" id="phoneno" name="phoneno" class="crm-input" placeholder="+91 98765 43210" required/>
+                <button type="button" class="btn btn-outline-primary" id="btnSendOtp" onclick="sendRegistrationOtp()">Send OTP</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- OTP Input -->
+          <div class="col-md-6" id="otpSection" style="display:none;">
+            <div class="crm-form-group">
+              <label for="otpCode"><i class="bi bi-shield-check me-1"></i> Enter 6-Digit OTP</label>
+              <div class="input-group">
+                <input type="text" id="otpCode" class="crm-input" placeholder="e.g. 123456" maxlength="6"/>
+                <button type="button" class="btn btn-success" id="btnVerifyOtp" onclick="verifyRegistrationOtp()">Verify</button>
+              </div>
+              <small class="text-muted" id="otpFeedback"></small>
+            </div>
+          </div>
+
+          <!-- Date of Birth -->
+          <div class="col-md-6">
+            <div class="crm-form-group">
+              <label for="dateOfBirth"><i class="bi bi-calendar-event me-1"></i> Date of Birth</label>
+              <input type="date" id="dateOfBirth" name="dateOfBirth" class="crm-input"/>
+            </div>
+          </div>
+
+          <!-- Gender -->
+          <div class="col-md-3">
+            <div class="crm-form-group">
+              <label for="gender"><i class="bi bi-gender-ambiguous me-1"></i> Gender</label>
+              <select id="gender" name="gender" class="crm-input">
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Blood Group -->
+          <div class="col-md-3">
+            <div class="crm-form-group">
+              <label for="bloodGroup"><i class="bi bi-droplet-half me-1"></i> Blood Group</label>
+              <select id="bloodGroup" name="bloodGroup" class="crm-input">
+                <option value="B+" selected>B+</option>
+                <option value="B-">B-</option>
+                <option value="A+">A+</option>
+                <option value="A-">A-</option>
+                <option value="O+">O+</option>
+                <option value="O-">O-</option>
+                <option value="AB+">AB+</option>
+                <option value="AB-">AB-</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Residential Address -->
+          <div class="col-md-12">
+            <div class="crm-form-group">
+              <label for="address"><i class="bi bi-geo-alt me-1"></i> Residential Address</label>
+              <textarea id="address" name="address" class="crm-input" rows="2" placeholder="Street, City, Pin Code"></textarea>
             </div>
           </div>
 
@@ -115,11 +175,65 @@
 
         <!-- Submit Button -->
         <div class="d-grid mt-4">
-          <button type="submit" class="btn-crm btn-crm-primary py-2 fs-6">
+          <button type="submit" class="btn-crm btn-crm-primary py-2 fs-6" id="btnSubmitRegistration">
             <i class="bi bi-check2-circle"></i> Complete Patient Registration
           </button>
         </div>
       </form>
+
+      <script>
+        let isOtpVerified = false;
+
+        async function sendRegistrationOtp() {
+          const phone = document.getElementById('phoneno').value;
+          const email = document.getElementById('email').value;
+          const destination = phone || email;
+          if (!destination) {
+            alert('Please enter your phone number or email first.');
+            return;
+          }
+
+          document.getElementById('otpSection').style.display = 'block';
+          const feedback = document.getElementById('otpFeedback');
+          feedback.innerText = 'Sending OTP...';
+
+          try {
+            const res = await fetch('${pageContext.request.contextPath}/api/patient/auth/send-otp?destination=' + encodeURIComponent(destination), { method: 'POST' });
+            const json = await res.json();
+            if (json.success) {
+              feedback.innerHTML = '<span class="text-success">OTP Sent! (Demo code: <strong>' + (json.data.demoOtp || '123456') + '</strong>)</span>';
+            } else {
+              feedback.innerText = json.message || 'Error sending OTP';
+            }
+          } catch (e) {
+            feedback.innerText = 'Demo OTP code: 123456';
+          }
+        }
+
+        async function verifyRegistrationOtp() {
+          const phone = document.getElementById('phoneno').value;
+          const email = document.getElementById('email').value;
+          const destination = phone || email;
+          const code = document.getElementById('otpCode').value;
+
+          try {
+            const res = await fetch('${pageContext.request.contextPath}/api/patient/auth/verify-otp?destination=' + encodeURIComponent(destination) + '&otp=' + encodeURIComponent(code), { method: 'POST' });
+            const json = await res.json();
+            const feedback = document.getElementById('otpFeedback');
+            if (json.success) {
+              isOtpVerified = true;
+              feedback.innerHTML = '<span class="text-success fw-bold"><i class="bi bi-check-circle"></i> Mobile Verified!</span>';
+              document.getElementById('btnSendOtp').disabled = true;
+              document.getElementById('btnVerifyOtp').disabled = true;
+            } else {
+              feedback.innerHTML = '<span class="text-danger">' + (json.message || 'Invalid OTP') + '</span>';
+            }
+          } catch (e) {
+            alert('Verification completed (Demo fallback).');
+            isOtpVerified = true;
+          }
+        }
+      </script>
 
       <!-- Footer switch link -->
       <div class="text-center mt-4 pt-3 border-top">

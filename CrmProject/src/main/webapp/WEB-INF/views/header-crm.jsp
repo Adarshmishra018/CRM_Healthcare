@@ -58,6 +58,16 @@
           </li>
 
           <li class="nav-item">
+            <a class="nav-link text-primary fw-semibold" href="${pageContext.request.contextPath}/PatientDashboard">
+              <i class="bi bi-person-heart"></i> Patient Portal
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link text-info fw-semibold" href="${pageContext.request.contextPath}/DoctorDashboard">
+              <i class="bi bi-hospital"></i> Doctor Workspace
+            </a>
+          </li>
+          <li class="nav-item">
             <a class="nav-link" href="${pageContext.request.contextPath}/AboutUs">
               <i class="bi bi-info-circle"></i> About
             </a>
@@ -71,6 +81,9 @@
 
         <!-- Right Side CTAs -->
         <div class="d-flex align-items-center gap-2">
+          <a href="${pageContext.request.contextPath}/PatientDashboard" class="btn-crm btn-crm-outline">
+            <i class="bi bi-person-circle"></i> My Portal
+          </a>
           <a href="${pageContext.request.contextPath}/login" class="btn-crm btn-crm-outline">
             <i class="bi bi-box-arrow-in-right"></i> Sign In
           </a>

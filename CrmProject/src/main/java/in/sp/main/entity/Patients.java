@@ -108,6 +108,18 @@ public class Patients {
     @Column
     private Integer age = 0;
 
+    @Column(name = "date_of_birth")
+    private java.time.LocalDate dateOfBirth;
+
+    @Column(length = 255)
+    private String address;
+
+    @Column(name = "blood_group", length = 10)
+    private String bloodGroup = "B+";
+
+    @Column(name = "is_verified")
+    private boolean isVerified = false;
+
     @Column(length = 30)
     private String status = "Active"; // Active, Consulted, Discharged
 
@@ -122,6 +134,7 @@ public class Patients {
         this.createdAt = LocalDateTime.now();
         this.updatedAt = LocalDateTime.now();
         if (this.status == null) this.status = "Active";
+        if (this.bloodGroup == null) this.bloodGroup = "B+";
     }
 
     @PreUpdate
@@ -137,6 +150,21 @@ public class Patients {
         this.email = email;
         this.password = password;
         this.phoneno = phoneno;
+    }
+
+    public Patients(String name, String email, String phoneno, String password, java.time.LocalDate dateOfBirth, String gender, String address, String bloodGroup) {
+        this.name = name;
+        this.email = email;
+        this.phoneno = phoneno;
+        this.password = password;
+        this.dateOfBirth = dateOfBirth;
+        this.gender = gender;
+        this.address = address;
+        this.bloodGroup = bloodGroup != null ? bloodGroup : "B+";
+        this.disease = "General Consultation";
+        if (dateOfBirth != null) {
+            this.age = java.time.Period.between(dateOfBirth, java.time.LocalDate.now()).getYears();
+        }
     }
 
     // Getters and Setters
@@ -163,6 +191,23 @@ public class Patients {
 
     public Integer getAge() { return age; }
     public void setAge(Integer age) { this.age = age; }
+
+    public java.time.LocalDate getDateOfBirth() { return dateOfBirth; }
+    public void setDateOfBirth(java.time.LocalDate dateOfBirth) { 
+        this.dateOfBirth = dateOfBirth; 
+        if (dateOfBirth != null) {
+            this.age = java.time.Period.between(dateOfBirth, java.time.LocalDate.now()).getYears();
+        }
+    }
+
+    public String getAddress() { return address; }
+    public void setAddress(String address) { this.address = address; }
+
+    public String getBloodGroup() { return bloodGroup; }
+    public void setBloodGroup(String bloodGroup) { this.bloodGroup = bloodGroup; }
+
+    public boolean isVerified() { return isVerified; }
+    public void setVerified(boolean verified) { isVerified = verified; }
 
     public String getStatus() { return status; }
     public void setStatus(String status) { this.status = status; }
